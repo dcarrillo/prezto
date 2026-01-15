@@ -1,0 +1,14 @@
+#
+# Clone and cd
+#
+# Authors:
+#   Daniel Carrillo <daniel.carrillo@gmail.com>
+#
+
+# function git-clonecd {
+
+local url=$1
+
+git clone $url && cd "$(basename "$_" .git)"
+
+# }
