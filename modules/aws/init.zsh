@@ -157,6 +157,14 @@ function aws_eks {
     done
 }
 
+function aws_ssm_get_sessions {
+    local profile=$(_get_aws_profile)
+    local instance=$1
+
+    ID=$(aws ec2 describe-instances --profile $profile --filters "Name=tag:Name,Values=$instance" "Name=instance-state-name,Values=running" --query 'Reservations[].Instances[].InstanceId' --output text)
+    aws ssm describe-sessions --profile $profile --state Active --filters "key=Target,value=$ID" --query 'Sessions[].[SessionId,Owner,StartDate,Status]' --output ${_aws_output}
+}
+
 # ~/.ssh/config
 #
 # Host i-*
